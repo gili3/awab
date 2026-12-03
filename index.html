@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Road Riot</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#060c1c;overflow:hidden;touch-action:none;user-select:none;font:800 18px system-ui,Roboto,sans-serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);text-align:center}
+.ui button{pointer-events:auto}.hide{display:none}
+#menu,#over{background:radial-gradient(#0a1a3a99,#060c1cdd)}
+h1{margin:0 0 8px;font:italic 900 64px/.95 system-ui;background:linear-gradient(#fff3a0,#ffc629 50%,#e07200);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #4a2200)}
+h2{margin:0;font:italic 900 44px system-ui;color:#ff4d5e}
+button{font:inherit;font-style:italic;color:#fff;border:0;border-radius:14px;padding:14px 30px;min-width:230px;background:linear-gradient(#38a4ff,#0b5fd8);box-shadow:0 5px 0 #06377f}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #06377f}
+.gold{background:linear-gradient(#ffe066,#f5a000);box-shadow:0 5px 0 #8a5200;color:#2a1800;font-size:24px}
+.dark{background:#1b2438;box-shadow:0 5px 0 #090e1a;min-width:0;padding:10px 22px;font-size:15px}
+#hud{justify-content:flex-start;align-items:stretch;gap:8px;padding-top:calc(env(safe-area-inset-top) + 12px);pointer-events:none}
+#bar{height:16px;border-radius:9px;background:#0008;border:2px solid #2a78e0;overflow:hidden}
+#hp{height:100%;width:100%;background:linear-gradient(#fff,#29d875 30%);transition:width .15s}
+.row{display:flex;justify-content:space-between;font-style:italic;font-size:30px;text-shadow:0 2px 0 #000a}
+#co{color:#ffc629;font-size:22px}small{color:#9fc4ff;font-size:15px}
+#fx{position:fixed;inset:0;pointer-events:none;background:radial-gradient(transparent 55%,#0009)}#fl{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:5}
+.pp{position:fixed;pointer-events:none;z-index:4;font:italic 900 22px system-ui;text-shadow:0 2px 0 #000;transform:translate(-50%,0);animation:up .8s forwards}@keyframes up{to{transform:translate(-50%,-50px);opacity:0}}
+</style></head><body><canvas id="c"></canvas><div id="fx"></div>
+<div id="hud" class="ui hide"><div id="bar"><div id="hp"></div></div><div id="bbw" class="hide" style="height:10px;border-radius:6px;background:#0008;border:2px solid #ff4d5e;overflow:hidden"><div id="bb" style="height:100%;width:100%;background:#ff4d5e"></div></div><div class="row"><span id="sc">0</span><span id="co">0</span></div><div id="pu" style="text-align:center;font-size:20px;min-height:26px"></div></div>
+<div id="menu" class="ui"><h1>ROAD<br>RIOT</h1><small id="best"></small><button class="gold" id="play" data-t="play"></button><button class="dark" id="lang"></button><button class="dark" id="snd"></button><button class="dark" id="uf"></button><button class="dark" id="ua"></button><button class="dark" id="uq"></button><small data-t="hint"></small></div>
+<div id="over" class="ui hide"><h2 data-t="over"></h2><small data-t="score"></small><div id="fs" style="font:italic 900 64px system-ui"></div><div id="fc" style="color:#ffc629"></div><small id="fb"></small><button class="gold" id="again" data-t="again"></button><button class="dark" id="home" data-t="menu"></button></div>
+<div id="fl"></div><script type="module" src="/src/main.js"></script></body></html>
